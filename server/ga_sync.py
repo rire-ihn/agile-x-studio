@@ -15,11 +15,7 @@ import random
 from pathlib import Path
 
 from server.fab import get_base_gds_path, load_gate_array_catalog
-from server.ga_channel_router import (
-    _collect_routed_pins,
-    _route_vdd_net,
-    _route_vss_net,
-)
+from server.ga_channel_router import route_power_nets
 from server.ga_extract import (
     LayoutProblem,
     NetEndpoint,
@@ -121,22 +117,8 @@ def _route_power_nets(
     grid: PaintGrid,
 ) -> list[WireSegment]:
     """VDD/VSS: チャネル規則（垂直タイ + バス横配線）。配線後グリッドに焼き込む。"""
-    by_pins = _collect_routed_pins(problem, placed, catalog)
-    segments: list[WireSegment] = []
-
-    for net_key, pins in sorted(by_pins.items(), key=lambda x: x[0]):
-        if len(pins) < 2:
-            continue
-        kind = net_kind(net_key)
-        if kind == "vdd":
-            psegs = _route_vdd_net(pins, net_key)
-        elif kind == "vss":
-            psegs = _route_vss_net(pins, net_key)
-        else:
-            continue
-        segments.extend(psegs)
-        grid.rasterize_segments(psegs)
-
+    segments = route_power_nets(problem, placed, catalog)
+    grid.rasterize_segments(segments)
     return segments
 
 

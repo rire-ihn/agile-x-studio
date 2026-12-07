@@ -20,7 +20,7 @@
 | | V source (AC) | `ac 1` | `V1 a b ac 1` |
 | | I source (DC) | `dc 1m` | `I1 a b dc 1m` |
 | デジタル (GA) | Inverter / NAND2 / NOR2 | | `XU1 in out VDD 0 INV` など（ゲートアレイに配置） |
-| | NMOS / PMOS / MOS Cap | | 単体のトランジスタと MOS 容量（シミュレーションのみ） |
+| | NMOS / PMOS / MOS Cap | | ベースセル内の単体トランジスタと MOS 容量 |
 | | GA Base Cell | | `Z__GABASECELL` をそのまま使う（ゲートアレイに配置） |
 | その他 | Ground | | ネット `0` |
 | | VDD | `1.8` | ネット `VDD` と、電源 `VVDD VDD 0 dc 1.8` |

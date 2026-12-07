@@ -176,44 +176,83 @@
       "label": "NMOS",
       "schematicKind": "nmos",
       "spiceSubckt": "NMOS",
-      "gateCount": 0,
-      "fabricationNote": "SPICE device subckt only; no Z__GABASECELL placement",
+      "gateCount": 1,
       "externalPins": [
         { "name": "D", "direction": "inout" },
         { "name": "G", "direction": "input" },
         { "name": "S", "direction": "inout" },
         { "name": "VSS", "direction": "power" }
       ],
-      "gates": []
+      "gates": [
+        {
+          "instance": "X_BC",
+          "baseCell": "Z__GABASECELL",
+          "gateIndex": 0,
+          "spiceLine": "MN1 D G S VSS NMOSMOD1 L=0.18u W=64u M=1",
+          "pinMap": [
+            { "gatePin": "N3", "net": "D", "primitivePin": "D" },
+            { "gatePin": "G1", "net": "G", "primitivePin": "G" },
+            { "gatePin": "N2", "net": "S", "primitivePin": "S" }
+          ],
+          "metal5Ties": []
+        }
+      ]
     },
     {
       "id": "PMOS",
       "label": "PMOS",
       "schematicKind": "pmos",
       "spiceSubckt": "PMOS",
-      "gateCount": 0,
-      "fabricationNote": "SPICE device subckt only; no Z__GABASECELL placement",
+      "gateCount": 1,
       "externalPins": [
         { "name": "D", "direction": "inout" },
         { "name": "G", "direction": "input" },
         { "name": "S", "direction": "inout" },
         { "name": "VDD", "direction": "power" }
       ],
-      "gates": []
+      "gates": [
+        {
+          "instance": "X_BC",
+          "baseCell": "Z__GABASECELL",
+          "gateIndex": 0,
+          "spiceLine": "MP1 D G S VDD PMOSMOD1 L=0.18u W=87.68u M=1",
+          "pinMap": [
+            { "gatePin": "P3", "net": "D", "primitivePin": "D" },
+            { "gatePin": "G1", "net": "G", "primitivePin": "G" },
+            { "gatePin": "P2", "net": "S", "primitivePin": "S" }
+          ],
+          "metal5Ties": []
+        }
+      ]
     },
     {
       "id": "MOSCAP",
       "label": "MOS Cap",
       "schematicKind": "moscap",
       "spiceSubckt": "MOSCAP",
-      "gateCount": 0,
-      "fabricationNote": "SPICE device subckt only; no Z__GABASECELL placement",
+      "gateCount": 1,
+      "fabricationNote": "The extra 100 fF capacitor is part of the SPICE model.",
       "externalPins": [
         { "name": "PLUS", "direction": "inout" },
         { "name": "MINUS", "direction": "input" },
         { "name": "VSS", "direction": "power" }
       ],
-      "gates": []
+      "gates": [
+        {
+          "instance": "X_BC",
+          "baseCell": "Z__GABASECELL",
+          "gateIndex": 0,
+          "spiceLine": "MN1 PLUS MINUS MINUS VSS NMOSMOD1 L=0.18u W=64u M=1",
+          "pinMap": [
+            { "gatePin": "N3", "net": "PLUS", "primitivePin": "PLUS" },
+            { "gatePin": "G1", "net": "MINUS", "primitivePin": "MINUS" },
+            { "gatePin": "N2", "net": "MINUS", "primitivePin": "MINUS" }
+          ],
+          "metal5Ties": [
+            { "net": "MINUS", "gatePins": ["G1", "N2"], "externalPin": "MINUS" }
+          ]
+        }
+      ]
     }
   ]
 }

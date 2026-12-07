@@ -47,9 +47,9 @@ when you write one by hand, copy them from a sample or from
 | `NAND2` | `A B OUT VDD VSS` | one base cell |
 | `NOR2` | `A B OUT VDD VSS` | one base cell |
 | `Z__GABASECELL` | `G1 G2 N1 N2 N3 P1 P2 P3 VDD VSS` | one base cell (pins connected directly) |
-| `NMOS` | `D G S VSS` | not placed (simulation only) |
-| `PMOS` | `D G S VDD` | not placed (simulation only) |
-| `MOSCAP` | `PLUS MINUS VSS` | not placed (simulation only) |
+| `NMOS` | `D G S VSS` | one base cell |
+| `PMOS` | `D G S VDD` | one base cell |
+| `MOSCAP` | `PLUS MINUS VSS` | one base cell (the extra 100 fF is part of the SPICE model) |
 
 `INV`, `NAND2` and `NOR2` are all `Z__GABASECELL` with its pins wired differently. The transistors use the LEVEL=1
 models `NMOSMOD1` and `PMOSMOD1` (L = 0.18 µm, NMOS W = 64 µm, PMOS W = 87.68 µm), and the base cell's internal nodes
@@ -60,11 +60,11 @@ carry 100 fF capacitors.
 A layout sync places only the lines that:
 
 - are at the top level (outside `.SUBCKT` … `.ENDS`) and start with `X`;
-- end with `INV`, `NAND2`, `NOR2` or `Z__GABASECELL`;
+- end with a subcircuit name from the table above;
 - have as many nets as the subcircuit has pins.
 
-Every other line (sources, R, C, L, `NMOS`, …) is ignored by the layout and used only in simulation. `VDD` and `0`
-are the supply nets and connect to the base's VDD / VSS rails.
+Sources, R, C and L are used in simulation. The base cell's bulk connections are fixed to the supply rails in the
+layout. The METAL5 router connects nets named `VDD`, `VSS` or `0` to those rails.
 
 ## I/O pads { #ga-io }
 

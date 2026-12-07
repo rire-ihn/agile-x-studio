@@ -98,6 +98,12 @@ def build_layout_problem(instances: list[GaInstance]) -> LayoutProblem:
                 )
             )
             pin_map = {m["gatePin"]: m for m in gate.get("pinMap", [])}
+            # 定義済みのタイがない外部端子も、他セルや I/O に接続できるよう登録する。
+            for gate_pin, mapping in pin_map.items():
+                if primitive_pin := mapping.get("primitivePin"):
+                    add_endpoint(
+                        instance, gate["instance"], gate_pin, primitive_pin, mapping["net"]
+                    )
             for tie in gate.get("metal5Ties", []):
                 pins = tie.get("gatePins", [])
                 ids = [

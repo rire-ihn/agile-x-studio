@@ -20,7 +20,7 @@ Drag a part from the library onto the canvas, or click it to drop it in an empty
 | | V source (AC) | `ac 1` | `V1 a b ac 1` |
 | | I source (DC) | `dc 1m` | `I1 a b dc 1m` |
 | Digital (GA) | Inverter / NAND2 / NOR2 | | `XU1 in out VDD 0 INV` etc. (placed on the gate array) |
-| | NMOS / PMOS / MOS Cap | | a single transistor or MOS capacitor (simulation only) |
+| | NMOS / PMOS / MOS Cap | | a single transistor or MOS capacitor in a base cell |
 | | GA Base Cell | | `Z__GABASECELL` used directly (placed on the gate array) |
 | Other | Ground | | net `0` |
 | | VDD | `1.8` | net `VDD` and the source `VVDD VDD 0 dc 1.8` |

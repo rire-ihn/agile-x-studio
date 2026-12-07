@@ -6,9 +6,8 @@ from dataclasses import dataclass
 
 from server.fab import get_primitive_by_subckt
 
-GA_SUBCKTS_WITH_GATES = frozenset({"INV", "NOR2", "NAND2", "Z__GABASECELL"})
-# SPICE プリアンブル内の固定实例名（トップレベル漏れ対策）
-_INTERNAL_GA_REFS = frozenset({"BC", "_BC"})
+# SPICE プリアンブル内のラッパーが使う予約インスタンス名。
+_INTERNAL_BASE_REF = "_BC"
 
 
 @dataclass(frozen=True)
@@ -60,10 +59,8 @@ def parse_ga_instances(netlist: str) -> list[GaInstance]:
         if not tokens or not tokens[0].upper().startswith("X"):
             continue
         ref = tokens[0][1:]
-        subckt = tokens[-1]
-        if ref in _INTERNAL_GA_REFS and subckt == "Z__GABASECELL":
-            continue
-        if subckt not in GA_SUBCKTS_WITH_GATES:
+        subckt = tokens[-1].upper()
+        if ref.upper() == _INTERNAL_BASE_REF and subckt == "Z__GABASECELL":
             continue
         primitive = get_primitive_by_subckt(subckt)
         if primitive is None or int(primitive.get("gateCount", 0)) < 1:
@@ -72,7 +69,9 @@ def parse_ga_instances(netlist: str) -> list[GaInstance]:
         net_tokens = tokens[1:-1]
         if len(net_tokens) != len(pin_names):
             continue
-        instances.append(
-            GaInstance(ref=ref, subckt=subckt, nets=dict(zip(pin_names, net_tokens)))
-        )
+        nets = {
+            pin: net.upper() if net.upper() in ("VDD", "VSS") else net
+            for pin, net in zip(pin_names, net_tokens)
+        }
+        instances.append(GaInstance(ref=ref, subckt=subckt, nets=nets))
     return instances
